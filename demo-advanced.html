@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="dark">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard Financeiro - Contas e Cartões</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap"
+        rel="stylesheet">
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        * {
+            font-family: 'Inter', sans-serif;
+        }
+
+        body {
+            background: linear-gradient(135deg, #0f172a 0%, #1e1b4b 50%, #312e81 100%);
+            min-height: 100vh;
+        }
+
+        .glass-card {
+            background: rgba(255, 255, 255, 0.03);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.2);
+        }
+
+        .glass-input {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            color: white;
+        }
+
+        .glass-input:focus {
+            outline: none;
+            border-color: #6366f1;
+            box-shadow: 0 0 0 2px rgba(99, 102, 241, 0.2);
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #3b82f6 0%, #6366f1 100%);
+            box-shadow: 0 4px 15px rgba(59, 130, 246, 0.3);
+        }
+
+        .btn-primary:hover {
+            box-shadow: 0 6px 20px rgba(59, 130, 246, 0.4);
+            transform: translateY(-1px);
+        }
+
+        .gradient-text {
+            background: linear-gradient(to right, #60a5fa, #a78bfa);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        /* Animations */
+        @keyframes scaleIn {
+            from {
+                transform: scale(0.95);
+                opacity: 0;
+            }
+
+            to {
+                transform: scale(1);
+                opacity: 1;
+            }
+        }
+
+        @keyframes slideUp {
+            from {
+                transform: translateY(20px);
+                opacity: 0;
+            }
+
+            to {
+                transform: translateY(0);
+                opacity: 1;
+            }
+        }
+
+        .animate-scale-in {
+            animation: scaleIn 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .animate-slide-up {
+            animation: slideUp 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 6px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: transparent;
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 10px;
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: rgba(255, 255, 255, 0.2);
+        }
+    </style>
+</head>
+
+<body class="text-gray-100 antialiased selection:bg-indigo-500 selection:text-white">
+
+    <!-- Navbar -->
+    <nav class="sticky top-0 z-40 glass-card border-b-0 border-white/5">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16">
+                <div class="flex items-center gap-3">
+                    <div class="p-2 bg-indigo-500/20 rounded-lg">
+                        <i data-lucide="wallet" class="w-6 h-6 text-indigo-400"></i>
+                    </div>
+                    <span class="text-xl font-bold gradient-text">Financeiro Pro</span>
+                </div>
+                <div class="flex items-center gap-4">
+                    <div
+                        class="w-8 h-8 rounded-full bg-gradient-to-tr from-indigo-500 to-purple-500 border-2 border-white/10">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-12">
+
+        <!-- Accounts Section -->
+        <section>
+            <div class="flex items-center justify-between mb-6">
+                <h2 class="text-2xl font-bold text-white flex items-center gap-2">
+                    <i data-lucide="landmark" class="w-6 h-6 text-blue-400"></i>
+                    Minhas Contas
+                </h2>
+                <button
+                    class="btn-primary px-4 py-2 rounded-xl font-medium text-sm flex items-center gap-2 transition-all">
+                    <i data-lucide="plus" class="w-4 h-4"></i>
+                    Nova Conta
+                </button>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <!-- Account Card 1 -->
+                <div
+                    class="glass-card p-6 rounded-2xl relative overflow-hidden group hover:scale-[1.02] transition-transform duration-300">
+                    <div class="absolute top-0 right-0 p-4 opacity-10">
+                        <i data-lucide="wallet" class="w-12 h-12"></i>
+                    </div>
+                    <div class="flex items-center justify-between mb-4">
+                        <div class="p-3 rounded-xl bg-white/10 backdrop-blur-sm">
+                            <i data-lucide="wallet" class="w-6 h-6 text-blue-400"></i>
+                        </div>
+                        <span
+                            class="text-xs font-medium px-2 py-1 rounded-lg bg-blue-500/20 text-blue-300 uppercase tracking-wider">
+                            Corrente
+                        </span>
+                    </div>
+                    <div>
+                        <p class="text-sm text-gray-400 font-medium mb-1">Nubank</p>
+                        <h3 class="text-2xl font-bold text-white">R$ 2.450,00</h3>
+                    </div>
+                </div>
+
+                <!-- Account Card 2 -->
+                <div
+                    class="glass-card p-6 rounded-2xl relative overflow-hidden group hover:scale-[1.02] transition-transform duration-300">
+                    <div class="absolute top-0 right-0 p-4 opacity-10">
+                        <i data-lucide="trending-up" class="w-12 h-12"></i>
+                    </div>
+                    <div class="flex items-center justify-between mb-4">
+                        <div class="p-3 rounded-xl bg-white/10 backdrop-blur-sm">
+                            <i data-lucide="trending-up" class="w-6 h-6 text-emerald-400"></i>
+                        </div>
+                        <span
+                            class="text-xs font-medium px-2 py-1 rounded-lg bg-emerald-500/20 text-emerald-300 uppercase tracking-wider">
+                            Investimento
+                        </span>
+                    </div>
+                    <div>
+                        <p class="text-sm text-gray-400 font-medium mb-1">Inter Invest</p>
+                        <h3 class="text-2xl font-bold text-white">R$ 15.890,00</h3>
+                    </div>
+                </div>
+
+                <!-- Account Card 3 -->
+                <div
+                    class="glass-card p-6 rounded-2xl relative overflow-hidden group hover:scale-[1.02] transition-transform duration-300">
+                    <div class="absolute top-0 right-0 p-4 opacity-10">
+                        <i data-lucide="piggy-bank" class="w-12 h-12"></i>
+                    </div>
+                    <div class="flex items-center justify-between mb-4">
+                        <div class="p-3 rounded-xl bg-white/10 backdrop-blur-sm">
+                            <i data-lucide="piggy-bank" class="w-6 h-6 text-purple-400"></i>
+                        </div>
+                        <span
+                            class="text-xs font-medium px-2 py-1 rounded-lg bg-purple-500/20 text-purple-300 uppercase tracking-wider">
+                            Poupança
+                        </span>
+                    </div>
+                    <div>
+                        <p class="text-sm text-gray-400 font-medium mb-1">Reserva de Emergência</p>
+                        <h3 class="text-2xl font-bold text-white">R$ 5.000,00</h3>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Credit Cards Section -->
+        <section>
+            <div class="flex items-center justify-between mb-6">
+                <h2 class="text-2xl font-bold text-white flex items-center gap-2">
+                    <i data-lucide="credit-card" class="w-6 h-6 text-purple-400"></i>
+                    Meus Cartões
+                </h2>
+                <button
+                    class="btn-primary px-4 py-2 rounded-xl font-medium text-sm flex items-center gap-2 transition-all">
+                    <i data-lucide="plus" class="w-4 h-4"></i>
+                    Novo Cartão
+                </button>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <!-- Credit Card 1 -->
+                <div class="relative h-56 rounded-2xl p-6 text-white overflow-hidden shadow-xl transition-transform hover:scale-[1.02] duration-300"
+                    style="background: linear-gradient(135deg, #8b5cf6 0%, #4c1d95 100%)">
+
+                    <div class="absolute top-0 right-0 -mr-8 -mt-8 w-32 h-32 rounded-full bg-white/10 blur-2xl"></div>
+                    <div class="absolute bottom-0 left-0 -ml-8 -mb-8 w-32 h-32 rounded-full bg-black/20 blur-2xl"></div>
+
+                    <div class="relative h-full flex flex-col justify-between">
+                        <div class="flex justify-between items-start">
+                            <div>
+                                <p class="text-sm font-medium opacity-80">Nubank Platinum</p>
+                                <div class="mt-2 flex items-center gap-2">
+                                    <div
+                                        class="w-10 h-6 rounded bg-yellow-500/80 flex items-center justify-center text-[8px] text-black font-bold">
+                                        CHIP</div>
+                                    <i data-lucide="wifi" class="w-5 h-5 opacity-50 rotate-90"></i>
+                                </div>
+                            </div>
+                            <div class="text-right">
+                                <p class="text-xs opacity-60">Fatura Atual</p>
+                                <p class="text-xl font-bold">R$ 1.250,00</p>
+                            </div>
+                        </div>
+
+                        <div class="space-y-4">
+                            <div>
+                                <div class="flex justify-between text-xs opacity-70 mb-1">
+                                    <span>Limite Utilizado (25%)</span>
+                                    <span>Disponível: R$ 3.750,00</span>
+                                </div>
+                                <div class="w-full h-1.5 bg-black/20 rounded-full overflow-hidden">
+                                    <div class="h-full bg-white/90 rounded-full w-1/4"></div>
+                                </div>
+                            </div>
+
+                            <div class="flex justify-between items-end">
+                                <div>
+                                    <p class="text-xs opacity-60">Vencimento</p>
+                                    <p class="font-medium">Dia 10</p>
+                                </div>
+                                <div class="flex items-center gap-2">
+                                    <div class="w-8 h-8 rounded-full bg-white/20 flex items-center justify-center">
+                                        <div class="w-4 h-4 rounded-full bg-red-500 opacity-80"></div>
+                                        <div class="w-4 h-4 rounded-full bg-yellow-500 opacity-80 -ml-2"></div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Credit Card 2 -->
+                <div class="relative h-56 rounded-2xl p-6 text-white overflow-hidden shadow-xl transition-transform hover:scale-[1.02] duration-300"
+                    style="background: linear-gradient(135deg, #000000 0%, #333333 100%)">
+
+                    <div class="absolute top-0 right-0 -mr-8 -mt-8 w-32 h-32 rounded-full bg-white/10 blur-2xl"></div>
+                    <div class="absolute bottom-0 left-0 -ml-8 -mb-8 w-32 h-32 rounded-full bg-black/20 blur-2xl"></div>
+
+                    <div class="relative h-full flex flex-col justify-between">
+                        <div class="flex justify-between items-start">
+                            <div>
+                                <p class="text-sm font-medium opacity-80">Inter Black</p>
+                                <div class="mt-2 flex items-center gap-2">
+                                    <div
+                                        class="w-10 h-6 rounded bg-gray-400/80 flex items-center justify-center text-[8px] text-black font-bold">
+                                        CHIP</div>
+                                    <i data-lucide="wifi" class="w-5 h-5 opacity-50 rotate-90"></i>
+                                </div>
+                            </div>
+                            <div class="text-right">
+                                <p class="text-xs opacity-60">Fatura Atual</p>
+                                <p class="text-xl font-bold">R$ 3.450,00</p>
+                            </div>
+                        </div>
+
+                        <div class="space-y-4">
+                            <div>
+                                <div class="flex justify-between text-xs opacity-70 mb-1">
+                                    <span>Limite Utilizado (15%)</span>
+                                    <span>Disponível: R$ 26.550,00</span>
+                                </div>
+                                <div class="w-full h-1.5 bg-white/10 rounded-full overflow-hidden">
+                                    <div class="h-full bg-orange-500 rounded-full w-[15%]"></div>
+                                </div>
+                            </div>
+
+                            <div class="flex justify-between items-end">
+                                <div>
+                                    <p class="text-xs opacity-60">Vencimento</p>
+                                    <p class="font-medium">Dia 05</p>
+                                </div>
+                                <div class="text-lg font-bold tracking-widest italic opacity-80">VISA</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <script>
+        lucide.createIcons();
+    </script>
+</body>
+
+</html>

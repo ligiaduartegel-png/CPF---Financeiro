@@ -1,0 +1,456 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="dark">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard Financeiro Premium</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap"
+        rel="stylesheet">
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        * {
+            font-family: 'Inter', sans-serif;
+        }
+
+        body {
+            background: linear-gradient(135deg, #0f172a 0%, #1e1b4b 50%, #312e81 100%);
+            min-height: 100vh;
+        }
+
+        .glass-card {
+            background: rgba(255, 255, 255, 0.03);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.2);
+        }
+
+        .glass-input {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            color: white;
+        }
+
+        .glass-input:focus {
+            outline: none;
+            border-color: #6366f1;
+            box-shadow: 0 0 0 2px rgba(99, 102, 241, 0.2);
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #3b82f6 0%, #6366f1 100%);
+            box-shadow: 0 4px 15px rgba(59, 130, 246, 0.3);
+        }
+
+        .btn-primary:hover {
+            box-shadow: 0 6px 20px rgba(59, 130, 246, 0.4);
+            transform: translateY(-1px);
+        }
+
+        .gradient-text {
+            background: linear-gradient(to right, #60a5fa, #a78bfa);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        /* Animations */
+        @keyframes scaleIn {
+            from {
+                transform: scale(0.95);
+                opacity: 0;
+            }
+
+            to {
+                transform: scale(1);
+                opacity: 1;
+            }
+        }
+
+        @keyframes slideUp {
+            from {
+                transform: translateY(20px);
+                opacity: 0;
+            }
+
+            to {
+                transform: translateY(0);
+                opacity: 1;
+            }
+        }
+
+        .animate-scale-in {
+            animation: scaleIn 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .animate-slide-up {
+            animation: slideUp 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 6px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: transparent;
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 10px;
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: rgba(255, 255, 255, 0.2);
+        }
+    </style>
+</head>
+
+<body class="text-gray-100 antialiased selection:bg-indigo-500 selection:text-white">
+
+    <!-- Navbar -->
+    <nav class="sticky top-0 z-40 glass-card border-b-0 border-white/5">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16">
+                <div class="flex items-center gap-3">
+                    <div class="p-2 bg-indigo-500/20 rounded-lg">
+                        <i data-lucide="wallet" class="w-6 h-6 text-indigo-400"></i>
+                    </div>
+                    <span class="text-xl font-bold gradient-text">Financeiro Pro</span>
+                </div>
+                <div class="flex items-center gap-4">
+                    <button onclick="openModal()"
+                        class="btn-primary px-4 py-2 rounded-xl font-medium text-sm flex items-center gap-2 transition-all">
+                        <i data-lucide="plus" class="w-4 h-4"></i>
+                        Nova Transação
+                    </button>
+                    <div
+                        class="w-8 h-8 rounded-full bg-gradient-to-tr from-indigo-500 to-purple-500 border-2 border-white/10">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+
+        <!-- Stats Grid -->
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-8">
+            <!-- Balance Card -->
+            <div class="glass-card rounded-2xl p-6 animate-slide-up" style="animation-delay: 0ms;">
+                <div class="flex justify-between items-start mb-4">
+                    <div>
+                        <p class="text-sm text-gray-400 font-medium">Saldo Total</p>
+                        <h3 class="text-3xl font-bold text-white mt-1">R$ 12.450,00</h3>
+                    </div>
+                    <div class="p-3 bg-blue-500/10 rounded-xl">
+                        <i data-lucide="dollar-sign" class="w-6 h-6 text-blue-400"></i>
+                    </div>
+                </div>
+                <div
+                    class="flex items-center gap-2 text-sm text-emerald-400 bg-emerald-500/10 w-fit px-2 py-1 rounded-lg">
+                    <i data-lucide="trending-up" class="w-4 h-4"></i>
+                    <span>+12% este mês</span>
+                </div>
+            </div>
+
+            <!-- Income Card -->
+            <div class="glass-card rounded-2xl p-6 animate-slide-up" style="animation-delay: 100ms;">
+                <div class="flex justify-between items-start mb-4">
+                    <div>
+                        <p class="text-sm text-gray-400 font-medium">Receitas</p>
+                        <h3 class="text-3xl font-bold text-white mt-1">R$ 5.280,00</h3>
+                    </div>
+                    <div class="p-3 bg-emerald-500/10 rounded-xl">
+                        <i data-lucide="arrow-up-circle" class="w-6 h-6 text-emerald-400"></i>
+                    </div>
+                </div>
+                <div class="w-full bg-gray-700/30 h-1.5 rounded-full mt-2">
+                    <div class="bg-emerald-500 h-1.5 rounded-full" style="width: 75%"></div>
+                </div>
+            </div>
+
+            <!-- Expenses Card -->
+            <div class="glass-card rounded-2xl p-6 animate-slide-up" style="animation-delay: 200ms;">
+                <div class="flex justify-between items-start mb-4">
+                    <div>
+                        <p class="text-sm text-gray-400 font-medium">Despesas</p>
+                        <h3 class="text-3xl font-bold text-white mt-1">R$ 2.150,00</h3>
+                    </div>
+                    <div class="p-3 bg-rose-500/10 rounded-xl">
+                        <i data-lucide="arrow-down-circle" class="w-6 h-6 text-rose-400"></i>
+                    </div>
+                </div>
+                <div class="w-full bg-gray-700/30 h-1.5 rounded-full mt-2">
+                    <div class="bg-rose-500 h-1.5 rounded-full" style="width: 45%"></div>
+                </div>
+            </div>
+
+            <!-- Savings Card -->
+            <div class="glass-card rounded-2xl p-6 animate-slide-up" style="animation-delay: 300ms;">
+                <div class="flex justify-between items-start mb-4">
+                    <div>
+                        <p class="text-sm text-gray-400 font-medium">Economia</p>
+                        <h3 class="text-3xl font-bold text-white mt-1">R$ 3.130,00</h3>
+                    </div>
+                    <div class="p-3 bg-purple-500/10 rounded-xl">
+                        <i data-lucide="piggy-bank" class="w-6 h-6 text-purple-400"></i>
+                    </div>
+                </div>
+                <div class="flex items-center gap-2 text-sm text-purple-400">
+                    <span>Meta: R$ 5.000,00</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Charts Section -->
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-6 mb-8">
+            <div class="lg:col-span-2 glass-card rounded-2xl p-6 animate-scale-in">
+                <div class="flex items-center justify-between mb-6">
+                    <h3 class="text-lg font-semibold text-white flex items-center gap-2">
+                        <i data-lucide="activity" class="w-5 h-5 text-blue-400"></i>
+                        Fluxo de Caixa
+                    </h3>
+                    <select class="glass-input px-3 py-1 rounded-lg text-sm">
+                        <option>Últimos 6 meses</option>
+                        <option>Este ano</option>
+                    </select>
+                </div>
+                <canvas id="mainChart" height="250"></canvas>
+            </div>
+
+            <div class="glass-card rounded-2xl p-6 animate-scale-in">
+                <h3 class="text-lg font-semibold text-white mb-6 flex items-center gap-2">
+                    <i data-lucide="pie-chart" class="w-5 h-5 text-purple-400"></i>
+                    Gastos por Categoria
+                </h3>
+                <div class="relative h-64">
+                    <canvas id="pieChart"></canvas>
+                </div>
+            </div>
+        </div>
+
+        <!-- Recent Transactions -->
+        <div class="glass-card rounded-2xl p-6 animate-slide-up">
+            <div class="flex items-center justify-between mb-6">
+                <h3 class="text-lg font-semibold text-white">Transações Recentes</h3>
+                <button class="text-sm text-indigo-400 hover:text-indigo-300 transition-colors">Ver todas</button>
+            </div>
+            <div class="space-y-4">
+                <!-- Transaction Item -->
+                <div
+                    class="flex items-center justify-between p-4 rounded-xl hover:bg-white/5 transition-colors group cursor-pointer">
+                    <div class="flex items-center gap-4">
+                        <div
+                            class="p-3 rounded-xl bg-rose-500/10 text-rose-400 group-hover:scale-110 transition-transform">
+                            <i data-lucide="shopping-cart" class="w-5 h-5"></i>
+                        </div>
+                        <div>
+                            <p class="font-medium text-white">Supermercado Extra</p>
+                            <p class="text-sm text-gray-400">Alimentação • Hoje, 14:30</p>
+                        </div>
+                    </div>
+                    <span class="font-semibold text-rose-400">- R$ 450,00</span>
+                </div>
+
+                <!-- Transaction Item -->
+                <div
+                    class="flex items-center justify-between p-4 rounded-xl hover:bg-white/5 transition-colors group cursor-pointer">
+                    <div class="flex items-center gap-4">
+                        <div
+                            class="p-3 rounded-xl bg-emerald-500/10 text-emerald-400 group-hover:scale-110 transition-transform">
+                            <i data-lucide="briefcase" class="w-5 h-5"></i>
+                        </div>
+                        <div>
+                            <p class="font-medium text-white">Projeto Freelance</p>
+                            <p class="text-sm text-gray-400">Renda Extra • Ontem, 09:15</p>
+                        </div>
+                    </div>
+                    <span class="font-semibold text-emerald-400">+ R$ 1.200,00</span>
+                </div>
+
+                <!-- Transaction Item -->
+                <div
+                    class="flex items-center justify-between p-4 rounded-xl hover:bg-white/5 transition-colors group cursor-pointer">
+                    <div class="flex items-center gap-4">
+                        <div
+                            class="p-3 rounded-xl bg-blue-500/10 text-blue-400 group-hover:scale-110 transition-transform">
+                            <i data-lucide="wifi" class="w-5 h-5"></i>
+                        </div>
+                        <div>
+                            <p class="font-medium text-white">Internet Fibra</p>
+                            <p class="text-sm text-gray-400">Contas • 18/11/2024</p>
+                        </div>
+                    </div>
+                    <span class="font-semibold text-rose-400">- R$ 120,00</span>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Modal Overlay -->
+    <div id="modalOverlay"
+        class="fixed inset-0 z-50 bg-black/60 backdrop-blur-sm hidden opacity-0 transition-opacity duration-300 flex items-center justify-center p-4">
+        <!-- Modal Content -->
+        <div id="modalContent"
+            class="glass-card w-full max-w-md rounded-2xl shadow-2xl transform scale-95 opacity-0 transition-all duration-300">
+            <div class="flex items-center justify-between p-6 border-b border-white/10">
+                <h3 class="text-xl font-bold text-white">Nova Transação</h3>
+                <button onclick="closeModal()" class="text-gray-400 hover:text-white transition-colors">
+                    <i data-lucide="x" class="w-6 h-6"></i>
+                </button>
+            </div>
+
+            <div class="p-6 space-y-4">
+                <div>
+                    <label class="block text-sm font-medium text-gray-300 mb-1.5">Descrição</label>
+                    <input type="text" class="glass-input w-full px-4 py-2.5 rounded-xl"
+                        placeholder="Ex: Compras do mês">
+                </div>
+
+                <div class="grid grid-cols-2 gap-4">
+                    <div>
+                        <label class="block text-sm font-medium text-gray-300 mb-1.5">Valor</label>
+                        <input type="number" class="glass-input w-full px-4 py-2.5 rounded-xl" placeholder="0,00">
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium text-gray-300 mb-1.5">Tipo</label>
+                        <select class="glass-input w-full px-4 py-2.5 rounded-xl">
+                            <option value="expense" class="bg-slate-800">Despesa</option>
+                            <option value="income" class="bg-slate-800">Receita</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div>
+                    <label class="block text-sm font-medium text-gray-300 mb-1.5">Categoria</label>
+                    <select class="glass-input w-full px-4 py-2.5 rounded-xl">
+                        <option value="" class="bg-slate-800">Selecione...</option>
+                        <option value="food" class="bg-slate-800">Alimentação</option>
+                        <option value="transport" class="bg-slate-800">Transporte</option>
+                        <option value="home" class="bg-slate-800">Moradia</option>
+                    </select>
+                </div>
+
+                <div class="pt-4">
+                    <button onclick="closeModal()"
+                        class="btn-primary w-full py-3 rounded-xl font-bold text-white shadow-lg">
+                        Salvar Transação
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Initialize Lucide Icons
+        lucide.createIcons();
+
+        // Modal Logic
+        const modalOverlay = document.getElementById('modalOverlay');
+        const modalContent = document.getElementById('modalContent');
+
+        function openModal() {
+            modalOverlay.classList.remove('hidden');
+            // Trigger reflow
+            void modalOverlay.offsetWidth;
+
+            modalOverlay.classList.remove('opacity-0');
+            modalContent.classList.remove('scale-95', 'opacity-0');
+            modalContent.classList.add('scale-100', 'opacity-100');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeModal() {
+            modalOverlay.classList.add('opacity-0');
+            modalContent.classList.remove('scale-100', 'opacity-100');
+            modalContent.classList.add('scale-95', 'opacity-0');
+
+            setTimeout(() => {
+                modalOverlay.classList.add('hidden');
+                document.body.style.overflow = '';
+            }, 300);
+        }
+
+        // Close on overlay click
+        modalOverlay.addEventListener('click', (e) => {
+            if (e.target === modalOverlay) closeModal();
+        });
+
+        // Chart.js Configuration
+        const ctxMain = document.getElementById('mainChart').getContext('2d');
+        const gradientMain = ctxMain.createLinearGradient(0, 0, 0, 400);
+        gradientMain.addColorStop(0, 'rgba(59, 130, 246, 0.5)');
+        gradientMain.addColorStop(1, 'rgba(59, 130, 246, 0)');
+
+        new Chart(ctxMain, {
+            type: 'line',
+            data: {
+                labels: ['Jan', 'Fev', 'Mar', 'Abr', 'Mai', 'Jun'],
+                datasets: [{
+                    label: 'Saldo',
+                    data: [8500, 9200, 8800, 10500, 11200, 12450],
+                    borderColor: '#6366f1',
+                    backgroundColor: gradientMain,
+                    borderWidth: 3,
+                    tension: 0.4,
+                    fill: true,
+                    pointBackgroundColor: '#6366f1',
+                    pointBorderColor: '#fff',
+                    pointBorderWidth: 2,
+                    pointRadius: 4,
+                    pointHoverRadius: 6
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: {
+                    legend: { display: false }
+                },
+                scales: {
+                    y: {
+                        grid: { color: 'rgba(255, 255, 255, 0.05)' },
+                        ticks: { color: '#94a3b8' }
+                    },
+                    x: {
+                        grid: { display: false },
+                        ticks: { color: '#94a3b8' }
+                    }
+                }
+            }
+        });
+
+        const ctxPie = document.getElementById('pieChart').getContext('2d');
+        new Chart(ctxPie, {
+            type: 'doughnut',
+            data: {
+                labels: ['Moradia', 'Alimentação', 'Lazer', 'Outros'],
+                datasets: [{
+                    data: [45, 25, 20, 10],
+                    backgroundColor: ['#6366f1', '#ec4899', '#10b981', '#f59e0b'],
+                    borderWidth: 0,
+                    hoverOffset: 4
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: {
+                    legend: {
+                        position: 'bottom',
+                        labels: { color: '#94a3b8', padding: 20, usePointStyle: true }
+                    }
+                },
+                cutout: '75%'
+            }
+        });
+    </script>
+</body>
+
+</html>
